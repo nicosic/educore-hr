@@ -1,7 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "educore-local",
-  "main": "@astrojs/cloudflare/entrypoints/server",
+  // Vlastiti ulaz: zaključavanje faze „Uskoro” ispred Astra (src/worker.ts).
+  "main": "./src/worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "observability": { "enabled": true },
@@ -68,7 +69,11 @@
         { "pattern": "meet.hr", "custom_domain": true },
         { "pattern": "www.meet.hr", "custom_domain": true }
       ],
+      // Faza „Uskoro”: Worker vidi i statične stranice (osim /_astro/ i ikona) da ih može zaključati.
+      // Tajni ključ za pristup je secret PRISTUP_KLJUC; poveznica je https://meet.hr/?pristup=<ključ>.
+      "assets": { "run_worker_first": ["/*", "!/_astro/*", "!/favicon.svg", "!/apple-touch-icon.png"] },
       "vars": {
+        "COMING_SOON": "1",
         "APP_ENV": "production",
         "APP_URL": "https://meet.hr",
         "EMAIL_FROM": "info@meet.hr",

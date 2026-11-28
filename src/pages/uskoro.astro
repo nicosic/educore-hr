@@ -1,0 +1,68 @@
+---
+/**
+ * Stranica „Uskoro”: javno lice meet.hr dok je web zaključan (COMING_SOON u produkciji).
+ * Worker je poslužuje na adresi "/" posjetiteljima bez pristupnog kolačića (vidi src/worker.ts).
+ */
+import "@/styles/global.css";
+import { academies } from "@/data/academies";
+import { site } from "@/data/site";
+
+const title = "meet.hr | Uskoro";
+const description = "meet.hr je nova regionalna platforma za poslovne edukacije, radionice i masterclassove. Prve edukacije počinju 2027.";
+---
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`${site.url}/`} />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+    <meta name="theme-color" content="#48151a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="hr_HR" />
+    <meta property="og:site_name" content="meet.hr" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${site.url}/`} />
+  </head>
+  <body class="bg-oxblood text-ivory/75">
+    <div class="relative isolate flex min-h-dvh flex-col overflow-hidden">
+      <!-- Prigušeni sjajevi u bojama palete -->
+      <div aria-hidden="true" class="absolute -left-32 bottom-0 -z-10 size-[28rem] rounded-full bg-soft-olive/20 blur-3xl"></div>
+      <div aria-hidden="true" class="absolute -right-24 -top-24 -z-10 size-[24rem] rounded-full bg-muted-red/30 blur-3xl"></div>
+
+      <header class="container-page flex items-center justify-between py-8">
+        <span class="text-2xl"><span class="sr-only">meet.hr</span><span aria-hidden="true" class="inline-flex items-center gap-[0.35em] font-display font-extrabold tracking-tight text-ivory">
+          <svg viewBox="0 0 64 64" class="size-[1.6em] shrink-0">
+            <rect width="64" height="64" rx="15" fill="var(--color-oxblood-raised)" />
+            <path d="M13 46V30.5a7.75 7.75 0 0 1 15.5 0V46M28.5 30.5a7.75 7.75 0 0 1 15.5 0V46" fill="none" stroke="var(--color-sand)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="53.5" cy="45" r="4.5" fill="var(--color-soft-olive)" />
+          </svg>
+          <span>meet<span class="text-soft-olive">.</span>hr</span>
+        </span></span>
+        <p class="eyebrow !text-soft-olive">Početak 2027.</p>
+      </header>
+
+      <main class="container-page flex flex-1 flex-col justify-center py-16">
+        <p class="eyebrow !text-soft-olive">Uskoro</p>
+        <h1 class="h-display mt-5 max-w-4xl !text-ivory">Znanje koje pokreće ljude i <span class="text-sand">poslovanje</span>.</h1>
+        <p class="mt-8 max-w-2xl text-lg md:text-xl">
+          Pripremamo regionalnu platformu za poslovne edukacije, radionice i masterclassove, uživo i online. Prve edukacije počinju
+          početkom 2027.
+        </p>
+
+        <ul class="mt-14 flex max-w-4xl flex-wrap gap-3" aria-label="Akademije">
+          {academies.map((a) => <li class="rounded-full border-[1.5px] border-ivory/20 px-5 py-2.5 text-[0.95rem] font-medium text-ivory">{a.name}</li>)}
+        </ul>
+      </main>
+
+      <footer class="container-page flex flex-col gap-2 border-t border-ivory/10 py-6 text-sm text-ivory/45 sm:flex-row sm:justify-between">
+        <p>© {new Date().getFullYear()} meet.hr</p>
+        <p>Uči. Primijeni. Rasti.</p>
+      </footer>
+    </div>
+  </body>
+</html>

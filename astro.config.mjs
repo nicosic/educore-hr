@@ -11,7 +11,7 @@ export default defineConfig({
   // Slike se optimiziraju pri buildu, pa nije potreban Cloudflare Images binding.
   adapter: cloudflare({ imageService: "compile" }),
   // U sitemapu su samo javne stranice (bez admina, prijave i korisničkog računa).
-  integrations: [sitemap({ filter: (page) => !/\/(admin|prijava|moj-racun|odjava)(\/|$)/.test(new URL(page).pathname) })],
+  integrations: [sitemap({ filter: (page) => !/\/(admin|prijava|moj-racun|odjava|uskoro)(\/|$)/.test(new URL(page).pathname) })],
   trailingSlash: "never",
   build: { format: "file" },
   vite: { plugins: [tailwindcss()] },
