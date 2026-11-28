@@ -3,37 +3,39 @@
 @import "@fontsource-variable/merriweather-sans";
 
 /*
- * Prijedlog stila "konzultantski": bijela podloga, gotovo crni tekst, snažni sans naslovi (Merriweather Sans),
- * žuti marker preko ključnih riječi, crni "pill" gumbi i tamna sekcija s karticama.
- * Stari nazivi tokena (cream, ink, teal...) zadržani su da se ostale stranice ne moraju mijenjati.
+ * Paleta "Burgundy & Olive": topla bjelokost kao podloga, duboka oxblood boja za tamne sekcije,
+ * burgundy gumbi, meka maslinasta za marker i naglaske, prigušena crvena za sitne detalje.
+ * Nazivi tokena (cream, ink, neon...) ostaju isti da se stranice ne moraju mijenjati.
  */
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Merriweather Sans Variable", "Inter Variable", ui-sans-serif, sans-serif;
 
-  --color-cream: #fdfdfd;
-  --color-ink: #0c1100;
-  --color-muted: #55574f;
-  --color-teal: #0c1100;
-  --color-teal-dark: #2b2f24;
-  --color-violet: #0c1100;
+  --color-cream: #f8f5ef; /* Warm Ivory */
+  --color-ink: #2c0c10; /* tekst: tamnija nijansa Deep Oxblood */
+  --color-muted: #6a5556;
+  --color-teal: #701f2a; /* Burgundy: glavni gumbi */
+  --color-teal-dark: #5a1822;
+  --color-violet: #701f2a;
 
-  /* Neonski naglasci: limeta kao glavni, ružičasta za sitne detalje. */
-  --color-neon: #d7ff3a;
-  --color-neon-pink: #ff4fd1;
-  --color-neon-soft: #f1fcd2;
+  /* Naglasci: Soft Olive (marker, kartica, brojke), Muted Red (točkice, brojevi, podcrtavanje). */
+  --color-neon: #b7b69a; /* Soft Olive */
+  --color-neon-pink: #96383a; /* Muted Red */
+  --color-neon-soft: #eceadf;
+  --color-olive: #85866b; /* Olive Green */
+  --color-sand: #d3c2aa; /* Natural Sand */
 
-  --color-stone: #f3f4f0;
-  --color-night: #0b0d07;
-  --color-night-card: #1a1d14;
-  --color-line: #e2e4dc;
+  --color-stone: #efe8dc;
+  --color-night: #48151a; /* Deep Oxblood */
+  --color-night-card: #5b1d23;
+  --color-line: #e2d8c8;
 
-  /* Tonovi akademija: blage nijanse neonskih boja na bijeloj podlozi. */
-  --color-pink: #ffeaf9;
-  --color-mint: #eef4e9;
-  --color-butter: #f1fcd2;
-  --color-sky: #edf1f7;
-  --color-lilac: #f1edff;
+  /* Tonovi akademija: blage nijanse palete. */
+  --color-pink: #f2e3df;
+  --color-mint: #ebebe0;
+  --color-butter: #eceadf;
+  --color-sky: #efeae2;
+  --color-lilac: #f0e6e3;
 
   --radius-card: 1.25rem;
 }
@@ -121,8 +123,8 @@
   }
 
   .btn-primary {
-    background: var(--color-ink);
-    color: #fff;
+    background: var(--color-teal);
+    color: var(--color-cream);
   }
 
   .btn-primary:hover {
@@ -167,8 +169,8 @@
   /* Na tamnoj podlozi riječ sama svijetli neonski. */
   .mark-dark {
     background-image: none;
-    color: var(--color-neon);
-    text-shadow: 0 0 24px color-mix(in srgb, var(--color-neon) 45%, transparent);
+    color: var(--color-sand);
+    text-shadow: none;
   }
 
   .h-display {
