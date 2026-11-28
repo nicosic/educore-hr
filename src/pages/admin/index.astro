@@ -36,7 +36,7 @@ const formatLabel = { offline: "Uživo", online: "Online", hybrid: "Hibridno" } 
             {rows.map(({ event: e, registered, tickets }) => (
               <tr class:list={["border-b border-ink/5 last:border-0", e.endsAt < now && "opacity-60"]}>
                 <td class="px-5 py-4">
-                  <a href={`/admin/dogadaji/${e.id}`} class="font-semibold hover:text-teal">{e.title}</a>
+                  <a href={`/admin/dogadaji/${e.id}`} class="font-semibold hover:text-burgundy">{e.title}</a>
                   <p class="text-sm text-muted">{academyBySlug(e.academy)?.name} • {tickets} {plural(tickets, "karta", "karte", "karata")}</p>
                 </td>
                 <td class="px-5 py-4 text-sm">{formatShortDate(e.startsAt, e.timezone)}<br /><span class="text-muted">{formatTime(e.startsAt, e.timezone)}</span></td>

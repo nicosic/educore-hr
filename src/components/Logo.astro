@@ -1,18 +1,20 @@
 ---
-// Logotip meet.hr. Znak je isto neonsko "m" s ružičastom točkom kao ikona weba.
-// variant: "mark" = samo znak, "combo" = znak i naziv, "word" = samo naziv (dosadašnji).
-type Props = { class?: string; variant?: "mark" | "combo" | "word" };
-const { class: cls = "", variant = "combo" } = Astro.props;
+// Logotip meet.hr: znak "m" (slovo sand, podloga oxblood, točka soft-olive) uz naziv, kao u design sustavu.
+// variant: "mark" = samo znak, "combo" = znak i naziv, "word" = samo naziv.
+// onDark: za tamnu podlogu oxblood (naziv ivory, točka soft-olive, podloga znaka oxblood-raised).
+type Props = { class?: string; variant?: "mark" | "combo" | "word"; onDark?: boolean };
+const { class: cls = "", variant = "combo", onDark = false } = Astro.props;
+const text = onDark ? "text-ivory" : "text-ink";
 ---
 {
   variant === "word" ? (
-    <span class:list={["inline-flex items-baseline font-display font-extrabold tracking-tight text-ink", cls]}>
-      meet<span class="ml-[0.04em] rounded-[0.3em] bg-neon px-[0.18em] text-ink">.hr</span>
+    <span class:list={["inline-flex items-baseline font-display font-extrabold tracking-tight", text, cls]}>
+      meet<span class="ml-[0.04em] rounded-[0.3em] bg-soft-olive px-[0.18em] text-ink">.hr</span>
     </span>
   ) : (
-    <span class:list={["inline-flex items-center gap-[0.35em] font-display font-extrabold tracking-tight text-ink", cls]}>
+    <span class:list={["inline-flex items-center gap-[0.35em] font-display font-extrabold tracking-tight", text, cls]}>
       <svg viewBox="0 0 64 64" class="size-[1.6em] shrink-0" role="img" aria-label="meet.hr">
-        <rect width="64" height="64" rx="15" fill="var(--color-night)" />
+        <rect width="64" height="64" rx="15" fill={onDark ? "var(--color-oxblood-raised)" : "var(--color-oxblood)"} />
         <path
           d="M13 46V30.5a7.75 7.75 0 0 1 15.5 0V46M28.5 30.5a7.75 7.75 0 0 1 15.5 0V46"
           fill="none"
@@ -21,9 +23,9 @@ const { class: cls = "", variant = "combo" } = Astro.props;
           stroke-linecap="round"
           stroke-linejoin="round"
         />
-        <circle cx="53.5" cy="45" r="4.5" fill="var(--color-neon)" />
+        <circle cx="53.5" cy="45" r="4.5" fill="var(--color-soft-olive)" />
       </svg>
-      {variant === "combo" && <span>meet<span class="text-neon-pink">.</span>hr</span>}
+      {variant === "combo" && <span>meet<span class={onDark ? "text-soft-olive" : "text-muted-red"}>.</span>hr</span>}
     </span>
   )
 }

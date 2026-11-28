@@ -53,7 +53,7 @@ const steps = [
             <ul class="mt-8 grid grid-cols-2 gap-x-6 gap-y-3">
               {featuredEvent.tags.map((t) => (
                 <li class="flex items-center gap-3 font-medium text-ink">
-                  <span class="size-2.5 rounded-full bg-neon-pink ring-4 ring-neon-pink/20" aria-hidden="true" />
+                  <span class="size-2.5 rounded-full bg-muted-red ring-4 ring-muted-red/20" aria-hidden="true" />
                   <span class="first-letter:uppercase">{t}</span>
                 </li>
               ))}
@@ -66,7 +66,7 @@ const steps = [
   }
 
   <section class="container-page mt-12 md:mt-16">
-    <form id="forma" method="post" action="/api/obavijesti" class="grid gap-8 rounded-[1.75rem] bg-night p-8 text-white/70 md:p-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+    <form id="forma" method="post" action="/api/obavijesti" class="grid gap-8 rounded-[1.75rem] bg-oxblood p-8 text-white/70 md:p-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
       <div>
         <h2 class="h-section !text-white">Budite <span class="mark mark-dark">prvi</span> na listi</h2>
         <p class="mt-4 leading-relaxed">Poslat ćemo vam e-poruku kad otvorimo nove prijave. Bez spama, a odjaviti se možete jednim klikom.</p>
@@ -78,13 +78,13 @@ const steps = [
             <span class="sr-only">E-pošta</span>
             <input class="field !rounded-full !border-0 !bg-transparent text-ink" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="vasa@adresa.hr" />
           </label>
-          <button class="btn bg-neon text-ink hover:bg-ink hover:text-neon">Obavijesti me</button>
+          <button class="btn bg-soft-olive text-ink hover:bg-ink hover:text-soft-olive">Obavijesti me</button>
         </div>
         <div class="absolute -left-[9999px]" aria-hidden="true">
           <label>Web stranica <input name="web" tabindex="-1" autocomplete="off" /></label>
         </div>
         <label class="mt-4 flex gap-3 text-sm">
-          <input type="checkbox" name="privola" value="da" required class="mt-0.5 size-5 accent-neon" />
+          <input type="checkbox" name="privola" value="da" required class="mt-0.5 size-5 accent-soft-olive" />
           <span>Pristajem primati obavijesti o edukacijama platforme meet.hr. <a href="/privatnost" class="text-white underline">Zaštita privatnosti</a></span>
         </label>
       </div>
@@ -97,7 +97,7 @@ const steps = [
       {
         steps.map((st, i) => (
           <li class="relative pt-8">
-            <span class="pointer-events-none absolute left-0 top-0 font-display text-6xl font-bold text-neon-pink/25" aria-hidden="true">
+            <span class="pointer-events-none absolute left-0 top-0 font-display text-6xl font-bold text-muted-red/25" aria-hidden="true">
               {String(i + 1).padStart(2, "0")}
             </span>
             <h3 class="relative text-2xl">{st.title}</h3>

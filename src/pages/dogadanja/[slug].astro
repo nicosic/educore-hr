@@ -58,14 +58,14 @@ const jsonLd = {
 
   <section class="container-page pt-10 md:pt-14">
     <nav aria-label="Putanja" class="text-sm text-muted">
-      <a href="/dogadanja" class="hover:text-teal">Događanja</a>
+      <a href="/dogadanja" class="hover:text-burgundy">Događanja</a>
       <span aria-hidden="true" class="mx-1">/</span>
-      {academy && <a href={`/akademije/${academy.slug}`} class="hover:text-teal">{academy.name}</a>}
+      {academy && <a href={`/akademije/${academy.slug}`} class="hover:text-burgundy">{academy.name}</a>}
     </nav>
 
-    <div class="mt-6 rounded-[1.75rem] bg-night p-8 text-white/70 md:p-12">
+    <div class="mt-6 rounded-[1.75rem] bg-oxblood p-8 text-white/70 md:p-12">
       {e.status === "cancelled" && <p class="mb-4 inline-block rounded-full bg-white px-4 py-1.5 font-semibold text-red-700">Događaj je otkazan</p>}
-      <p class="eyebrow !text-neon">{formatLabel[e.format]}</p>
+      <p class="eyebrow !text-soft-olive">{formatLabel[e.format]}</p>
       <h1 class="h-display mt-4 max-w-4xl !text-white">{e.title}</h1>
       {e.subtitle && <p class="mt-5 max-w-3xl text-xl text-white/80 md:text-2xl">{e.subtitle}</p>}
       <dl class="mt-10 grid gap-6 border-t border-white/10 pt-8 text-lg sm:grid-cols-2">
@@ -126,7 +126,7 @@ const jsonLd = {
                     {price.earlyBird && <p class="text-sm text-muted line-through">{formatEur(t.priceCents)}</p>}
                   </div>
                 </div>
-                {price.earlyBird && <p class="mt-2 inline-block rounded-full bg-neon px-3 py-0.5 text-sm font-semibold text-ink">Early bird do {formatShortDate(t.earlyBirdUntil!, e.timezone)}</p>}
+                {price.earlyBird && <p class="mt-2 inline-block rounded-full bg-soft-olive px-3 py-0.5 text-sm font-semibold text-ink">Early bird do {formatShortDate(t.earlyBirdUntil!, e.timezone)}</p>}
                 {soldOut && <p class="mt-2 text-sm font-semibold text-red-700">Popunjeno</p>}
                 {left != null && !soldOut && left <= 10 && <p class="mt-2 text-sm font-medium">Još {left} {left === 1 ? "mjesto" : "mjesta"}</p>}
               </li>

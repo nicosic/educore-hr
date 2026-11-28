@@ -32,7 +32,7 @@ const mode = v.mode || modes[0]?.value;
   <Field label="KPD šifra" name="kpdCode" value={v.kpdCode} error={e.kpdCode} hint="Za eRačun, provjeriti s knjigovođom." placeholder="85.59" />
   <Field label="Redoslijed" name="sort" type="number" value={v.sort || "0"} />
   <label class="flex items-center gap-3 self-end pb-3">
-    <input type="checkbox" name="isActive" value="da" checked={v.isActive === "da"} class="size-5 accent-teal" />
+    <input type="checkbox" name="isActive" value="da" checked={v.isActive === "da"} class="size-5 accent-burgundy" />
     <span class="font-medium">Aktivna (u prodaji)</span>
   </label>
   <Field label="Opis karte" name="description" value={v.description} class="md:col-span-2 lg:col-span-4" placeholder="Uključuje materijale i potvrdu o sudjelovanju." />

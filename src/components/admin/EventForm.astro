@@ -28,8 +28,8 @@ const formats = [
     <div class="flex flex-wrap gap-3">
       {
         formats.map((f) => (
-          <label class="flex cursor-pointer items-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2 has-[:checked]:border-teal has-[:checked]:bg-mint">
-            <input type="radio" name="format" value={f.value} checked={v.format === f.value} required class="accent-teal" />
+          <label class="flex cursor-pointer items-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2 has-[:checked]:border-burgundy has-[:checked]:bg-mint">
+            <input type="radio" name="format" value={f.value} checked={v.format === f.value} required class="accent-burgundy" />
             {f.label}
           </label>
         ))

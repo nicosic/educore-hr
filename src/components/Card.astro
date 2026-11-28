@@ -4,7 +4,7 @@ import type { Tone } from "@/data/academies";
 type Props = { title: string; tone: Tone; href?: string; size?: "md" | "lg" };
 const { title, tone, href, size = "md" } = Astro.props;
 const Tag = href ? "a" : "div";
-const accent = tone === "pink" || tone === "lilac" ? "bg-neon-pink" : "bg-neon";
+const accent = tone === "pink" || tone === "lilac" ? "bg-muted-red" : "bg-soft-olive";
 ---
 <Tag
   href={href}

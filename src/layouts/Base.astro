@@ -48,7 +48,7 @@ const year = new Date().getFullYear();
       Preskoči na sadržaj
     </a>
 
-    <header class="sticky top-0 z-40 border-b border-line/70 bg-cream/90 backdrop-blur">
+    <header class="sticky top-0 z-40 border-b border-line/70 bg-ivory/90 backdrop-blur">
       <div class="container-page flex h-18 items-center justify-between gap-6">
         <a href="/" class="flex items-center text-2xl" aria-label="meet.hr, početna"><Logo /></a>
 
@@ -60,7 +60,7 @@ const year = new Date().getFullYear();
                   <a
                     href={n.href}
                     aria-current={isActive(n.href) ? "page" : undefined}
-                    class:list={["underline-offset-8 transition hover:underline", isActive(n.href) && "underline decoration-neon-pink decoration-[3px]"]}
+                    class:list={["underline-offset-8 transition hover:underline", isActive(n.href) && "underline decoration-muted-red decoration-[3px]"]}
                   >
                     {n.label}
                   </a>
@@ -81,7 +81,7 @@ const year = new Date().getFullYear();
                 {
                   nav.map((n) => (
                     <li>
-                      <a href={n.href} class="block rounded-xl px-4 py-3 font-medium hover:bg-cream">
+                      <a href={n.href} class="block rounded-xl px-4 py-3 font-medium hover:bg-ivory">
                         {n.label}
                       </a>
                     </li>
@@ -99,25 +99,25 @@ const year = new Date().getFullYear();
       <slot />
     </main>
 
-    <footer class="mt-24 bg-night text-white/65">
+    <footer class="mt-24 bg-oxblood text-white/65">
       <div class="container-page grid gap-10 py-16 md:grid-cols-4">
         <div class="md:col-span-2">
-          <a href="/" class="text-3xl"><Logo class="!text-white" /></a>
+          <a href="/" class="text-3xl"><Logo onDark /></a>
           <p class="mt-4 max-w-sm">Uči. Primijeni. Rasti. Nova generacija poslovnih edukacija za Hrvatsku i regiju.</p>
-          <p class="mt-6"><a href={`mailto:${site.email}`} class="font-semibold text-neon underline-offset-4 hover:underline">{site.email}</a></p>
+          <p class="mt-6"><a href={`mailto:${site.email}`} class="font-semibold text-soft-olive underline-offset-4 hover:underline">{site.email}</a></p>
         </div>
         <div>
           <p class="font-display text-lg font-bold text-white">Platforma</p>
           <ul class="mt-4 space-y-2">
-            {nav.map((n) => <li><a href={n.href} class="hover:text-neon">{n.label}</a></li>)}
+            {nav.map((n) => <li><a href={n.href} class="hover:text-soft-olive">{n.label}</a></li>)}
           </ul>
         </div>
         <div>
           <p class="font-display text-lg font-bold text-white">Pravno</p>
           <ul class="mt-4 space-y-2">
-            <li><a href="/privatnost" class="hover:text-neon">Zaštita privatnosti</a></li>
-            <li><a href="/uvjeti" class="hover:text-neon">Uvjeti korištenja</a></li>
-            <li><a href="/kolacici" class="hover:text-neon">Kolačići</a></li>
+            <li><a href="/privatnost" class="hover:text-soft-olive">Zaštita privatnosti</a></li>
+            <li><a href="/uvjeti" class="hover:text-soft-olive">Uvjeti korištenja</a></li>
+            <li><a href="/kolacici" class="hover:text-soft-olive">Kolačići</a></li>
           </ul>
         </div>
       </div>

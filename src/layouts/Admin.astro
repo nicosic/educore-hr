@@ -29,7 +29,7 @@ const flashText: Record<string, string> = {
     <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
   </head>
-  <body class="bg-cream">
+  <body class="bg-ivory">
     <header class="border-b border-ink/10 bg-white">
       <div class="container-page flex h-16 items-center justify-between gap-4">
         <div class="flex items-center gap-6">
@@ -41,7 +41,7 @@ const flashText: Record<string, string> = {
                   <li>
                     <a
                       href={n.href}
-                      class:list={["rounded-full px-4 py-2 text-sm font-medium", n.match(path) ? "bg-ink text-white" : "hover:bg-cream"]}
+                      class:list={["rounded-full px-4 py-2 text-sm font-medium", n.match(path) ? "bg-ink text-white" : "hover:bg-ivory"]}
                     >
                       {n.label}
                     </a>
@@ -54,12 +54,12 @@ const flashText: Record<string, string> = {
         <div class="flex items-center gap-4 text-sm">
           <a href="/" class="hidden text-muted hover:text-ink sm:inline">Javna stranica ↗</a>
           <span class="hidden text-muted md:inline">{user.email}</span>
-          <form method="post" action="/odjava"><button class="font-medium hover:text-teal">Odjava</button></form>
+          <form method="post" action="/odjava"><button class="font-medium hover:text-burgundy">Odjava</button></form>
         </div>
       </div>
     </header>
     <main class="container-page py-8 md:py-10">
-      {back && <a href={back.href} class="text-sm text-muted hover:text-teal">← {back.label}</a>}
+      {back && <a href={back.href} class="text-sm text-muted hover:text-burgundy">← {back.label}</a>}
       <h1 class="mt-2 text-3xl md:text-4xl">{title}</h1>
       {flash && flashText[flash] && <p role="status" class="mt-6 rounded-xl bg-mint px-5 py-3 font-medium">{flashText[flash]}</p>}
       <div class="mt-8"><slot /></div>

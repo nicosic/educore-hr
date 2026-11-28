@@ -103,7 +103,7 @@ const modeLabel = { onsite: "Uživo", online: "Online" } as const;
     <div class="flex flex-wrap items-center gap-3">
       <span class:list={["rounded-full px-3 py-1 text-sm font-semibold", statusClass[event.status]]}>{statusLabel[event.status]}</span>
       <span class="text-sm text-muted">{formatRange(event.startsAt, event.endsAt, event.timezone)}</span>
-      {event.status === "published" && <a href={`/dogadanja/${event.slug}`} class="text-sm font-medium text-teal hover:underline">Javna stranica ↗</a>}
+      {event.status === "published" && <a href={`/dogadanja/${event.slug}`} class="text-sm font-medium text-burgundy hover:underline">Javna stranica ↗</a>}
     </div>
     <form method="post" class="flex flex-wrap gap-2">
       <input type="hidden" name="_action" value="status" />
@@ -133,7 +133,7 @@ const modeLabel = { onsite: "Uživo", online: "Online" } as const;
                   <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 p-5 [&::-webkit-details-marker]:hidden">
                     <div>
                       <p class="font-semibold">
-                        {t.name} {!t.isActive && <span class="ml-2 rounded-full bg-cream px-2 py-0.5 text-xs font-medium text-muted">neaktivna</span>}
+                        {t.name} {!t.isActive && <span class="ml-2 rounded-full bg-ivory px-2 py-0.5 text-xs font-medium text-muted">neaktivna</span>}
                       </p>
                       <p class="text-sm text-muted">
                         {modeLabel[t.mode]} • {formatEur(price.cents)}
@@ -144,7 +144,7 @@ const modeLabel = { onsite: "Uživo", online: "Online" } as const;
                     <p class="text-sm">
                       <strong>{sold[t.id] ?? 0}</strong>
                       {t.capacity != null ? ` / ${t.capacity} mjesta` : " prijavljenih"}
-                      <span class="ml-3 text-teal">Uredi</span>
+                      <span class="ml-3 text-burgundy">Uredi</span>
                     </p>
                   </summary>
                   <div class="border-t border-ink/5 p-5">
@@ -171,7 +171,7 @@ const modeLabel = { onsite: "Uživo", online: "Online" } as const;
     }
 
     <details class="mt-4 rounded-2xl bg-white ring-1 ring-ink/5" open={tickets.length === 0 || Object.keys(newTicketErrors).length > 0}>
-      <summary class="cursor-pointer list-none p-5 font-semibold text-teal [&::-webkit-details-marker]:hidden">+ Dodaj kartu</summary>
+      <summary class="cursor-pointer list-none p-5 font-semibold text-burgundy [&::-webkit-details-marker]:hidden">+ Dodaj kartu</summary>
       <form method="post" class="border-t border-ink/5 p-5">
         <input type="hidden" name="_action" value="ticket-add" />
         <TicketFields values={newTicketValues} errors={newTicketErrors} format={event.format} />
@@ -185,14 +185,14 @@ const modeLabel = { onsite: "Uživo", online: "Online" } as const;
     <h2 class="text-2xl">Predavači</h2>
     {
       allLecturers.length === 0 ? (
-        <p class="mt-3 text-muted">Još nema predavača. <a href="/admin/predavaci" class="font-medium text-teal hover:underline">Dodajte predavača</a>.</p>
+        <p class="mt-3 text-muted">Još nema predavača. <a href="/admin/predavaci" class="font-medium text-burgundy hover:underline">Dodajte predavača</a>.</p>
       ) : (
         <form method="post" class="mt-4 rounded-2xl bg-white p-5 ring-1 ring-ink/5">
           <input type="hidden" name="_action" value="lecturers" />
           <div class="flex flex-wrap gap-3">
             {allLecturers.map((l) => (
-              <label class="flex cursor-pointer items-center gap-2 rounded-full border border-ink/15 px-4 py-2 has-[:checked]:border-teal has-[:checked]:bg-mint">
-                <input type="checkbox" name="lecturerIds" value={l.id} checked={lecturerIds.includes(l.id)} class="accent-teal" />
+              <label class="flex cursor-pointer items-center gap-2 rounded-full border border-ink/15 px-4 py-2 has-[:checked]:border-burgundy has-[:checked]:bg-mint">
+                <input type="checkbox" name="lecturerIds" value={l.id} checked={lecturerIds.includes(l.id)} class="accent-burgundy" />
                 {l.name}
               </label>
             ))}
