@@ -57,13 +57,17 @@
     // -------------------------------------------------------------------------
     // Produkcija: https://meet.hr (zona meet.hr mora biti u računu educore-hr prije prvog deploya).
     // Tajne: ADMIN_EMAILS, BREVO_API_KEY, BREVO_LIST_ID (`wrangler secret put ... --env production`).
-    // www.meet.hr se preusmjerava na meet.hr pravilom za preusmjeravanje u zoni (vidi docs/OBJAVA.md).
+    // www.meet.hr je druga adresa istog Workera (kanonske adrese vode na meet.hr);
+    // preusmjeravanje 301 na meet.hr ide pravilom za preusmjeravanje u zoni (vidi docs/OBJAVA.md).
     // -------------------------------------------------------------------------
     "production": {
       "name": "meet-hr",
       "workers_dev": false,
       "preview_urls": false,
-      "routes": [{ "pattern": "meet.hr", "custom_domain": true }],
+      "routes": [
+        { "pattern": "meet.hr", "custom_domain": true },
+        { "pattern": "www.meet.hr", "custom_domain": true }
+      ],
       "vars": {
         "APP_ENV": "production",
         "APP_URL": "https://meet.hr",
